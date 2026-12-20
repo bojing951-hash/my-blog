@@ -2,27 +2,13 @@
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 
-// 获取所有文章用于生成静态路径
-export async function getStaticPaths() {
-  const blogPosts = await getCollection('blog');
+import { categoryNames } from '../../categories';
 
-  // 确保三个分类都出现在路径中，即使没有文章
-  const allCategories = ['个人记录', '交易日志', '投研思考'];
-
-  return allCategories.map((category) => ({
-    params: { category },
-    props: {},
-  }));
+export function getStaticPaths() {
+  return categoryNames.map(category => ({ params: { category } }));
 }
 
-// 从URL参数获取分类
 const { category } = Astro.params;
-
-// 验证分类参数是否有效
-const validCategories = ['个人记录', '交易日志', '投研思考'];
-if (!validCategories.includes(category)) {
-  return Astro.redirect('/404');
-}
 
 // 获取所有文章并排序
 const allPosts = await getCollection('blog');

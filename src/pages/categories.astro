@@ -2,30 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 
-// 获取所有文章
-const blogPosts = await getCollection('blog');
+import { categoryNames, descriptions } from '../categories';
 
-// 定义分类信息
-const categories = [
-  {
-    slug: '个人记录',
-    name: '个人记录',
-    description: '记录个人成长、生活、随笔',
-    count: blogPosts.filter(post => post.data.category === '个人记录').length
-  },
-  {
-    slug: '交易日志',
-    name: '交易日志',
-    description: '记录交易和复盘',
-    count: blogPosts.filter(post => post.data.category === '交易日志').length
-  },
-  {
-    slug: '投研思考',
-    name: '投研思考',
-    description: '关于投资研究的免费思考和观点',
-    count: blogPosts.filter(post => post.data.category === '投研思考').length
-  }
-];
+const blogPosts = await getCollection('blog');
+const categories = categoryNames.map(name => ({
+  name,
+  description: descriptions[name],
+  count: blogPosts.filter(post => post.data.category === name).length,
+}));
 ---
 
 <Layout title="分类">
@@ -37,7 +21,7 @@ const categories = [
 
     <div class="space-y-6">
       {categories.map((cat) => (
-        <a href={`/category/${cat.slug}`} class="block p-6 bg-gray-100 hover:bg-gray-200 transition-colors rounded-lg">
+        <a href={`/category/${cat.name}`} class="block p-6 bg-gray-100 hover:bg-gray-200 transition-colors rounded-lg">
           <div class="flex justify-between items-center">
             <div>
               <h3 class="text-xl font-medium text-gray-900 mb-2">{cat.name}</h3>
